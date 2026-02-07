@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModHub - PC Game Mod Database</title>
+    <!-- Tailwind CSS (デザイン用) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (アイコン用) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- フォント設定 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* 背景のドットパターン */
+        .bg-pattern {
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* アニメーション定義 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+        .animate-slideIn { animation: slideIn 0.4s ease-out forwards; }
+        
+        /* スクロールバーのカスタマイズ */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center transform rotate-3">
+                    <i data-lucide="gamepad-2" class="text-white w-5 h-5"></i>
+                </div>
+                <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                    ModHub
+                </h1>
+            </div>
+            
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+                <button onclick="goHome()" class="hover:text-white transition-colors text-white">ホーム</button>
+                <button class="hover:text-white transition-colors cursor-not-allowed opacity-50">ランキング (準備中)</button>
+                <button class="hover:text-white transition-colors cursor-not-allowed opacity-50">導入ガイド (準備中)</button>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-slate-400 hover:text-white">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main id="app-content" class="container mx-auto px-4 py-8 min-h-[calc(100vh-160px)]">
+        <!-- ここにJavaScriptで内容が描画されます -->
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4 opacity-50">
+                <div class="w-6 h-6 bg-slate-700 rounded-md flex items-center justify-center">
+                    <i data-lucide="gamepad-2" class="text-slate-400 w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-slate-400">ModHub</span>
+            </div>
+            <p class="text-slate-500 text-sm mb-4">PC Game Mod Recommendations & Database</p>
+            <div class="text-slate-600 text-xs">
+                &copy; 2024 ModHub. All rights reserved. <br/>
+                Game assets are property of their respective owners.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript (ロジックとデータ) -->
+    <script>
+        // --- データ定義 (ここを編集してゲームやMODを追加します) ---
+        const gamesDatabase = [
+            {
+                id: 'skyrim',
+                title: 'The Elder Scrolls V: Skyrim',
+                genre: 'RPG',
+                description: 'MOD文化の金字塔。グラフィック向上からシステム改変まで、無限の可能性を秘めたオープンワールドRPG。',
+                coverColor: 'from-slate-700 to-slate-900',
+                mods: [
+                    { 
+                        id: 'skse', 
+                        name: 'Skyrim Script Extender (SKSE)', 
+                        category: 'System', 
+                        description: '多くの高度なMODを動作させるために必須となるスクリプト拡張ツール。これがないと始まらない。', 
+                        version: '2.2.3', 
+                        // ★ここを変更します！ '#' を実際のURLに書き換えてください
+                        url: 'https://skse.silverlock.org/' 
+                    },
+                    { 
+                        id: 'skyui', 
+                        name: 'SkyUI', 
+                        category: 'UI', 
+                        description: 'PC向けに最適化されたインベントリ画面を提供するMOD。検索機能やソート機能が追加され、利便性が劇的に向上する。', 
+                        version: '5.2SE', 
+                        // 例: Nexus ModsのURLを入れる場合
+                        url: 'https://www.nexusmods.com/skyrimspecialedition/mods/12604' 
+                    },
+                    { id: 'ussep', name: 'Unofficial Skyrim Special Edition Patch', category: 'Bug Fix', description: '公式が修正していない数千のバグを修正する非公式パッチ。安定したプレイのために導入推奨。', version: '4.2.9', url: 'https://www.nexusmods.com/skyrimspecialedition/mods/266' },
+                    { id: 'enb', name: 'ENB Series', category: 'Graphics', description: '光の表現、影、色彩を劇的にリアルにするポストプロセスツール。PCスペックに合わせてプリセットを選ぼう。', version: 'v0.494', url: 'http://enbdev.com/download_patch_skyrim.htm' }
+                ]
+            },
+            {
+                id: 'cyberpunk2077',
+                title: 'Cyberpunk 2077',
+                genre: 'Action RPG',
+                description: 'ナイトシティをより快適に、より美しく。車両の挙動修正やキャラクターカスタマイズの拡張が人気。',
+                coverColor: 'from-yellow-400 to-yellow-600',
+                mods: [
+                    { id: 'cet', name: 'Cyber Engine Tweaks', category: 'System', description: 'パフォーマンスの修正やコンソールコマンドの使用を可能にする基本ツール。多くのMODの前提となる。', version: '1.25', url: '#' },
+                    { id: 'red4ext', name: 'RED4ext', category: 'System', description: 'ゲームエンジンを拡張し、新しい機能を追加するためのスクリプトエクステンダー。', version: '1.14', url: '#' },
+                    { id: 'vehicle-handling', name: 'Better Vehicle Handling', category: 'Gameplay', description: '滑りやすい車の運転挙動を改善し、よりリアルで運転しやすいグリップ感に変更する。', version: '0.9', url: '#' }
+                ]
+            },
+            {
+                id: 'stardewvalley',
+                title: 'Stardew Valley',
+                genre: 'Simulation',
+                description: '牧場生活を便利にするMODが多数。見た目の変更や、農業の自動化などが活発。',
+                coverColor: 'from-emerald-500 to-emerald-700',
+                mods: [
+                    { id: 'smapi', name: 'SMAPI', category: 'System', description: 'Stardew ValleyのMODローダー。MODを使用する際には必ず起動時にこれを経由する必要がある。', version: '3.18', url: '#' },
+                    { id: 'content-patcher', name: 'Content Patcher', category: 'System', description: 'ゲームの元データを置き換えることなく、画像やテキストを変更可能にするフレームワーク。', version: '1.29', url: '#' },
+                    { id: 'automate', name: 'Automate', category: 'Gameplay', description: 'チェストとマシン（溶鉱炉など）を隣接させるだけで、自動的にアイテムの出し入れを行ってくれる神MOD。', version: '1.28', url: '#' }
+                ]
+            },
+            {
+                id: 'fallout4',
+                title: 'Fallout 4',
+                genre: 'RPG',
+                description: '建築要素の拡張や、サバイバルモードの調整、銃器の追加MODが非常に充実している。',
+                coverColor: 'from-blue-800 to-blue-900',
+                mods: [
+                    { id: 'f4se', name: 'Fallout 4 Script Extender', category: 'System', description: 'Fallout 4のスクリプト機能を拡張するツール。高度なMODには必須。', version: '0.6.23', url: '#' },
+                    { id: 'place-everywhere', name: 'Place Everywhere', category: 'Building', description: '居住地の建築モードで、オブジェクトをどこにでも設置できるようにする制限解除MOD。', version: '1.18', url: '#' }
+                ]
+            }
+        ];
+
+        // --- アプリの状態 ---
+        let state = {
+            selectedGameId: null,
+            searchTerm: ''
+        };
+
+        // --- カテゴリごとのアイコン取得 ---
+        function getCategoryIconName(category) {
+            const c = category.toLowerCase();
+            if (c === 'system') return 'cpu';
+            if (c === 'graphics') return 'monitor';
+            if (c === 'ui') return 'paintbrush';
+            if (c === 'gameplay') return 'gamepad-2';
+            if (c === 'building') return 'wrench';
+            return 'info';
+        }
+
+        // --- 描画関数 ---
+        const contentDiv = document.getElementById('app-content');
+
+        function render() {
+            contentDiv.innerHTML = ''; // 内容をクリア
+
+            if (state.selectedGameId) {
+                renderDetailView();
+            } else {
+                renderHomeView();
+            }
+            
+            // アイコンを生成 (Lucide)
+            lucide.createIcons();
+        }
+
+        // ホーム画面の描画
+        function renderHomeView() {
+            // 検索フィルタリング
+            const filteredGames = gamesDatabase.filter(game =>
+                game.title.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+                game.description.toLowerCase().includes(state.searchTerm.toLowerCase())
+            );
+
+            // HTML生成
+            let html = `
+                <div class="animate-fadeIn">
+                    <div class="text-center mb-12 py-10">
+                        <h2 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+                            あなたのゲーム体験を、<br/>
+                            <span class="text-indigo-500">MOD</span>で進化させる。
+                        </h2>
+                        <p class="text-slate-400 max-w-2xl mx-auto mb-8 text-lg">
+                            人気PCゲームのおすすめMODを厳選して紹介。バグ修正からグラフィック向上まで、導入すべきMODがすぐに見つかります。
+                        </p>
+                        
+                        <div class="relative max-w-md mx-auto">
+                            <i data-lucide="search" class="absolute left-3 top-3 text-slate-500 w-5 h-5"></i>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="ゲームタイトルを検索..."
+                                value="${state.searchTerm}"
+                                class="w-full bg-slate-800 border border-slate-700 rounded-full py-3 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-lg text-slate-100 placeholder-slate-500"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${filteredGames.map(game => `
+                            <div onclick="selectGame('${game.id}')" class="group bg-slate-800 rounded-xl overflow-hidden border border-slate-700/50 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all cursor-pointer transform hover:-translate-y-1">
+                                <div class="h-40 bg-gradient-to-br ${game.coverColor} relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all"></div>
+                                    <div class="absolute bottom-0 left-0 p-4">
+                                        <span class="text-xs font-bold px-2 py-1 bg-black/50 backdrop-blur-sm rounded text-white mb-2 inline-block">
+                                            ${game.genre}
+                                        </span>
+                                        <h3 class="text-2xl font-bold text-white shadow-sm leading-tight">${game.title}</h3>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <p class="text-slate-400 text-sm line-clamp-2 mb-4">
+                                        ${game.description}
+                                    </p>
+                                    <div class="flex items-center justify-between mt-auto">
+                                        <div class="flex items-center text-xs text-slate-500 gap-1">
+                                            <i data-lucide="wrench" class="w-3 h-3"></i>
+                                            <span>${game.mods.length} Mods</span>
+                                        </div>
+                                        <span class="text-indigo-400 text-sm font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                                            View List <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    ${filteredGames.length === 0 ? `
+                        <div class="text-center py-20 text-slate-500">
+                            <p>該当するゲームが見つかりませんでした。</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            contentDiv.innerHTML = html;
+
+            // 検索イベントの再設定
+            const input = document.getElementById('searchInput');
+            input.focus(); // フォーカスを戻す
+            // カーソル位置を末尾に
+            const len = input.value.length; 
+            input.setSelectionRange(len, len);
+
+            input.addEventListener('input', (e) => {
+                state.searchTerm = e.target.value;
+                render(); // 再描画
+            });
+        }
+
+        // 詳細画面の描画
+        function renderDetailView() {
+            const game = gamesDatabase.find(g => g.id === state.selectedGameId);
+            if (!game) return goHome();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const html = `
+                <div class="animate-slideIn">
+                    <button onclick="goHome()" class="group mb-6 flex items-center gap-2 text-slate-400 hover:text-indigo-400 transition-colors">
+                        <div class="p-2 rounded-full bg-slate-800 group-hover:bg-slate-700 transition-colors">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-medium">一覧に戻る</span>
+                    </button>
+
+                    <div class="rounded-2xl bg-gradient-to-r ${game.coverColor} p-8 md:p-12 mb-10 relative overflow-hidden shadow-2xl">
+                        <div class="absolute inset-0 bg-pattern opacity-10"></div>
+                        <div class="relative z-10">
+                            <h1 class="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight drop-shadow-lg">
+                                ${game.title}
+                            </h1>
+                            <p class="text-white/90 text-lg md:text-xl max-w-2xl leading-relaxed">
+                                ${game.description}
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-3">
+                                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/10">
+                                    ${game.genre}
+                                </span>
+                                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/10">
+                                    おすすめMOD: ${game.mods.length}選
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold flex items-center gap-2">
+                                <i data-lucide="download" class="text-indigo-500"></i>
+                                Recommended Mods
+                            </h2>
+                            <div class="text-sm text-slate-500">
+                                導入は自己責任で行ってください
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            ${game.mods.map(mod => `
+                                <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 hover:border-indigo-500/50 transition-all hover:bg-slate-800/80 flex flex-col md:flex-row gap-6">
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <div class="flex items-center gap-3 mb-1">
+                                                <h3 class="text-xl font-bold text-slate-100 hover:text-indigo-400 transition-colors cursor-pointer">
+                                                    ${mod.name}
+                                                </h3>
+                                            </div>
+                                            <span class="
+                                                flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-md border uppercase tracking-wider
+                                                ${getCategoryStyle(mod.category)}
+                                            ">
+                                                <i data-lucide="${getCategoryIconName(mod.category)}" class="w-3 h-3"></i>
+                                                ${mod.category}
+                                            </span>
+                                        </div>
+                                        
+                                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                            ${mod.description}
+                                        </p>
+
+                                        <div class="flex items-center gap-4 text-xs text-slate-500">
+                                            <span class="bg-slate-900 px-2 py-1 rounded">ver ${mod.version}</span>
+                                            <span>ID: ${mod.id}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center md:flex-col justify-center gap-3 border-t md:border-t-0 md:border-l border-slate-700 pt-4 md:pt-0 md:pl-6 md:w-40 shrink-0">
+                                        <a href="${mod.url}" target="_blank" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 text-sm">
+                                            <i data-lucide="download" class="w-4 h-4"></i>
+                                            Download
+                                        </a>
+                                        <a href="#" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-300 py-2 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-sm">
+                                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                                            Wiki
+                                        </a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            contentDiv.innerHTML = html;
+        }
+
+        // ヘルパー: カテゴリごとの色スタイル
+        function getCategoryStyle(category) {
+            const c = category.toLowerCase();
+            if (c === 'system') return 'bg-red-500/10 text-red-400 border-red-500/20';
+            if (c === 'ui') return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+            if (c === 'graphics') return 'bg-purple-500/10 text-purple-400 border-purple-500/20';
+            return 'bg-slate-700 text-slate-400 border-slate-600';
+        }
+
+        // --- 操作関数 ---
+        function selectGame(id) {
+            state.selectedGameId = id;
+            state.searchTerm = ''; // 検索リセット
+            render();
+        }
+
+        function goHome() {
+            state.selectedGameId = null;
+            render();
+        }
+
+        // --- 初期化 ---
+        render();
+
+    </script>
+</body>
+</html>
